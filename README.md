@@ -84,7 +84,7 @@ See [Etherlink endpoint support](https://docs.etherlink.com/building-on-etherlin
 bun test test/etherlink.test.ts
 ```
 
-42 tests verify chain configs, network aliases, and live RPC connectivity.
+Verify chain configs, network aliases, and live RPC connectivity.
 
 ## Testnet Faucet
 
