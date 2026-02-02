@@ -63,28 +63,26 @@ Add to your Claude Desktop config (`~/.config/claude/claude_desktop_config.json`
 
 ## Etherlink-Specific Notes
 
-### Key Differences
+### Key Characteristics
 
-1. **Native Currency:** XTZ (Tez), not ETH
-2. **No EIP-1559 fee market** (yet) - use legacy gas pricing
-3. **Block hashes computed differently** - can't verify from header alone
-4. **Rate limits:** Public RPC limited to 1000 requests/minute
+1. **Native Currency:** XTZ (Tez)
+2. **EIP-1559 Support:** Yes - uses `max_fee_per_gas`. Priority fees (`max_priority_fee_per_gas`) are ignored since the sequencer uses first-come-first-served ordering.
+3. **WebSockets:** Supported when running your own node with `--ws` flag. Public RPC nodes don't expose WebSockets.
+4. **Rate Limits:** Public RPC limited to 1000 requests/minute
 
-### Supported RPC Methods
+### Fee Structure
 
-Most standard JSON-RPC methods are supported. Notable exceptions:
-- `eth_subscribe` - experimental only
-- Filter endpoints (`eth_newFilter`, etc.) - not supported
+Etherlink fees include:
+- **Execution fee** - varies based on network throughput (minimum 1 gwei)
+- **Inclusion fee** - covers data availability on Tezos L1
 
-See [Etherlink endpoint support](https://docs.etherlink.com/building-on-etherlink/endpoint-support) for full details.
+See [Fee structure](https://docs.etherlink.com/network/fees/) for details.
 
 ## Testing
 
 ```bash
 bun test test/etherlink.test.ts
 ```
-
-42 tests verify chain configs, network aliases, and live RPC connectivity.
 
 ## Testnet Faucet
 
